@@ -53,6 +53,8 @@ echo "sdk.dir=/path/to/Android/sdk" > local.properties
 # 5. 安装 / install
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+> **⚠️ 源码下载说明 / Source Code Notice**：
+> 核心源码文件夹 `app` 与 `gradle` 已打包为压缩包上传至根目录（`app.zip` 与 `gradle.zip`）。请克隆仓库后，下载并解压这两个文件，即可在 Android Studio 中打开完整工程。
 
 - 首次启动先选界面语言，之后可在「设置 → 关于」切换 / pick a language on first launch; change it later in Settings → About.
 - 不配置任何 key 也能用：RDAP、WHOIS、DNS、DNSBL、公开黑名单均为免密钥来源；VirusTotal、威胁情报厂商、AI 复核需要你在设置页填自己的 key，密钥只存在本机 DataStore / works without any key; optional keys stay in local DataStore only.
