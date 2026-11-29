@@ -47,16 +47,14 @@ echo "sdk.dir=/path/to/Android/sdk" > local.properties
 ./gradlew :app:assembleDebug
 #   产物 / output: app/build/outputs/apk/debug/app-debug.apk
 
-# 4. 跑单测 / run unit tests（105 项）
+# 4. 跑单测 / run unit tests（110 项）
 ./gradlew :app:testDebugUnitTest
 
 # 5. 安装 / install
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-> **⚠️ 源码下载说明 / Source Code Notice**：
-> 核心源码文件夹 `app` 与 `gradle` 已打包为压缩包上传至根目录（`app.zip` 与 `gradle.zip`）。请克隆仓库后，下载并解压这两个文件，即可在 Android Studio 中打开完整工程。
 
-- 首次启动先选界面语言，之后可在「设置 → 关于」切换 / pick a language on first launch; change it later in Settings → About.
+- 首次启动先选界面语言，再阅读并同意隐私政策与用户协议（滑到底部才能点「我同意」）；之后可在「设置 → 关于」切换语言 / pick a language, then read and accept the privacy policy and terms (scroll to the bottom to enable “I agree”); change the language later in Settings → About.
 - 不配置任何 key 也能用：RDAP、WHOIS、DNS、DNSBL、公开黑名单均为免密钥来源；VirusTotal、威胁情报厂商、AI 复核需要你在设置页填自己的 key，密钥只存在本机 DataStore / works without any key; optional keys stay in local DataStore only.
 - Release 签名：把 `keystore.properties.example` 复制为 `keystore.properties` 并填入自己的 keystore（不要提交到版本库）/ copy `keystore.properties.example` to `keystore.properties` and fill in your keystore; never commit it.
 
@@ -88,6 +86,17 @@ Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the f
 ## 技术文档 / Technical reference（保留原有章节 / preserved sections）
 
 ## 0. 更新记录
+
+### 1.8.8（versionCode 16）
+
+- **修复条款页底部狂闪**：提示文案与「我同意」按钮组切换时，底部区域高度从自适应改为固定 76dp，不再改变滚动视口；进度不会从 99% 回退到 93%。
+- **到达底部锁定**：一旦滑到底部就记住状态，版面轻微变化也不会把按钮再收回去。
+
+### 1.8.7（versionCode 15）
+
+- **首次启动条款确认**：选完语言后进入「隐私政策与用户协议」页，必须滑到两份文件底部，「我同意」按钮才会出现；未读完时底部显示阅读百分比提示。
+- **不同意可退出**：点「不同意」会二次确认，确认后退出应用；同意状态记录在本机 DataStore，条款版本升级后再次要求确认。
+- **条款版本**：TERMS / PRIVACY 生效版本更新为 1.8.7+，应用内「关于 → 条款与隐私」仍可随时查阅全文。
 
 ### 1.8.6（versionCode 14）
 
@@ -537,7 +546,7 @@ ASN：A 记录前 4 个 IP → ipinfo（有 token）/ ip-api（回退）
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 105 项单测（含端点协议清洗、模板按域名/IP 拆分、关键字启发式判定、AI 响应解析、IP 校验、综合风险评分、翻译回退、手动补录表单与 IP 解析）。`ParserTest` 覆盖：URL/punycode 归一化、二线后缀识别、WHOIS 文本字段解析、限流与未注册文本识别；`AbuseContactTest` 覆盖：`OrgAbuseEmail` 等多键邮箱解析、专属表单与通用兜底的分离、无命中返回 null；`DataSourceAndStatusTest` 覆盖：数据源按 TLD 命中与回退、自定义入口占位符、状态翻译（含大小写/空格变体与未收录标记）；`SecurityScanTest` 覆盖：DNSBL 命中/拒绝/未命中、订阅源精确与子域匹配、总体结论优先级；`ExtrasTest` 覆盖：Markdown 报告结构、DNSSEC 判定、分享文本中转；`BlocklistParserTest` 覆盖：纯域名 / hosts / CSV 三种格式解析、注释与非法行过滤、子域后缀匹配与条数上限；`EmailAuthAndDiffTest` 覆盖：SPF all 策略、DMARC p 策略、缺失记录、变更字段与状态翻译。网络链路（RDAP/WHOIS/DNS）属于集成行为，建议在真机上用 `adb logcat` 观察 `HttpLoggingInterceptor` 的 BASIC 日志（仅 debug 构建开启）。
+当前共 110 项单测（含端点协议清洗、模板按域名/IP 拆分、关键字启发式判定、AI 响应解析、IP 校验、综合风险评分、翻译回退、手动补录表单与 IP 解析）。`ParserTest` 覆盖：URL/punycode 归一化、二线后缀识别、WHOIS 文本字段解析、限流与未注册文本识别；`AbuseContactTest` 覆盖：`OrgAbuseEmail` 等多键邮箱解析、专属表单与通用兜底的分离、无命中返回 null；`DataSourceAndStatusTest` 覆盖：数据源按 TLD 命中与回退、自定义入口占位符、状态翻译（含大小写/空格变体与未收录标记）；`SecurityScanTest` 覆盖：DNSBL 命中/拒绝/未命中、订阅源精确与子域匹配、总体结论优先级；`ExtrasTest` 覆盖：Markdown 报告结构、DNSSEC 判定、分享文本中转；`BlocklistParserTest` 覆盖：纯域名 / hosts / CSV 三种格式解析、注释与非法行过滤、子域后缀匹配与条数上限；`EmailAuthAndDiffTest` 覆盖：SPF all 策略、DMARC p 策略、缺失记录、变更字段与状态翻译。网络链路（RDAP/WHOIS/DNS）属于集成行为，建议在真机上用 `adb logcat` 观察 `HttpLoggingInterceptor` 的 BASIC 日志（仅 debug 构建开启）。
 
 ---
 
