@@ -569,3 +569,7 @@ ASN：A 记录前 4 个 IP → ipinfo（有 token）/ ip-api（回退）
 | `Could not resolve androidx.compose...` | 未联网或镜像未同步；确认 `settings.gradle.kts` 里 `google()` 在前 |
 | KSP 报版本不匹配 | Kotlin 1.9.24 必须配 KSP `1.9.24-1.0.20`（已在根 `build.gradle.kts` 固定） |
 | 43 端口查询始终失败 | 换 Wi-Fi 或代理；RDAP 通道不受影响，属预期降级 |
+
+---
+**商标声明 / Trademark Notice**：
+"DomainLens" 是本开源项目的官方名称。本项目的 Apache 2.0 许可证仅授予代码的使用权，不包含使用本项目名称或图标的商标权利。未经授权，请勿将 "DomainLens" 用于任何衍生软件或商业推广。
