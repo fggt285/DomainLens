@@ -573,3 +573,6 @@ ASN：A 记录前 4 个 IP → ipinfo（有 token）/ ip-api（回退）
 ---
 **商标声明 / Trademark Notice**：
 "DomainLens" 是本开源项目的官方名称。本项目的 Apache 2.0 许可证仅授予代码的使用权，不包含使用本项目名称或图标的商标权利。未经授权，请勿将 "DomainLens" 用于任何衍生软件或商业推广。
+
+**免责与独立声明**：
+本开源项目（DomainLens Android App）为独立开发作品，与互联网上任何其他名为 "DomainLens" 的网站、商业服务（如 domainlenspro.com 等）均无关联。
