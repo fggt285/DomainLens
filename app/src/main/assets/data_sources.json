@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-12",
+  "description": "RDAP 数据源目录。每条 provider 的 endpoints 为 TLD → RDAP base URL；\"*\" 表示通配。仅收录已实测返回 200 且含 ldhName 字段的端点，未覆盖的 TLD 会自动回退到 auto 并在界面提示。",
+  "providers": [
+    {
+      "id": "auto",
+      "name": "自动（rdap.org 引导）",
+      "description": "按 IANA bootstrap 自动跳转到该 TLD 的权威 RDAP 服务，覆盖最广，推荐默认。",
+      "endpoints": { "*": "https://rdap.org/domain" }
+    },
+    {
+      "id": "verisign",
+      "name": "Verisign RDAP",
+      "description": "仅覆盖 .com / .net，直连注册局，响应最快；其他后缀会自动回退。",
+      "endpoints": {
+        "com": "https://rdap.verisign.com/com/v1",
+        "net": "https://rdap.verisign.com/net/v1"
+      }
+    },
+    {
+      "id": "pir",
+      "name": "PIR RDAP",
+      "description": "仅覆盖 .org。",
+      "endpoints": { "org": "https://rdap.publicinterestregistry.org/rdap" }
+    },
+    {
+      "id": "identitydigital",
+      "name": "Identity Digital RDAP",
+      "description": "已验证覆盖 .info；其他 Identity Digital 后缀若不适用会自动回退。",
+      "endpoints": { "info": "https://rdap.identitydigital.services/rdap" }
+    },
+    {
+      "id": "google",
+      "name": "Google Registry RDAP",
+      "description": "覆盖 .app / .dev（均已验证）。",
+      "endpoints": {
+        "app": "https://pubapi.registry.google/rdap",
+        "dev": "https://pubapi.registry.google/rdap"
+      }
+    },
+    {
+      "id": "custom",
+      "name": "自定义 RDAP 入口",
+      "description": "填写自建或第三方 RDAP base，支持 {domain} 占位符；留空时回退自动入口。",
+      "endpoints": {},
+      "supportsCustomEndpoint": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  默认禁止明文流量；仅为 ip-api.com 的免费 IP 归属接口开一个例外
+  （该服务免费版只提供 http，ipinfo 走 https，不受影响。
+   43 端口 WHOIS 是原始 TCP，不走 HTTP 栈，不受本配置约束。）
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">ip-api.com</domain>
+    </domain-config>
+</network-security-config>

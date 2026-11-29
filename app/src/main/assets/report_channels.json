@@ -1,0 +1,151 @@
+{
+  "version": 3,
+  "updatedAt": "2026-11-29",
+  "description": "报告底部的通道清单：group=report 为滥用/儿童保护举报入口，group=lookup 为后加入的恶意网址查询渠道（含 ASACP 举报入口），界面上收进默认折叠的合集。应用只做跳转，不代用户提交任何内容。",
+  "channels": [
+    {
+      "id": "abusix",
+      "name": "Abusix 滥用联系人查询",
+      "url": "https://lookup.abusix.com/",
+      "kind": "abuse",
+      "scope": "全球",
+      "note": "按域名 / IP / 网段查全球滥用联系人（Abuse Contact DB），拿到邮箱后再向对应机构提交报告。",
+      "group": "report"
+    },
+    {
+      "id": "icann",
+      "name": "ICANN 合规投诉",
+      "url": "https://www.icann.org/compliance/complaint",
+      "kind": "abuse",
+      "scope": "gTLD",
+      "note": "注册商 / 注册局违反合同（拒不处理滥用报告）时使用。",
+      "group": "report"
+    },
+    {
+      "id": "iwf",
+      "name": "IWF 儿童性虐待内容举报",
+      "url": "https://www.iwf.org.uk/en/uk-report/",
+      "kind": "csam",
+      "scope": "英国 / 国际",
+      "note": "互联网观察基金会举报入口，可匿名提交网址，用于儿童性虐待内容的快速下架。",
+      "group": "report"
+    },
+    {
+      "id": "inhope",
+      "name": "INHOPE 全球举报热线网络",
+      "url": "https://inhope.org/Home",
+      "kind": "csam",
+      "scope": "全球",
+      "note": "各国举报热线联盟，可按国家找到本地儿童性虐待内容举报通道。",
+      "group": "report"
+    },
+    {
+      "id": "12377",
+      "name": "中国互联网违法和不良信息举报中心",
+      "url": "https://www.12377.cn/",
+      "kind": "regional",
+      "scope": "中国大陆",
+      "note": "面向中国大陆的违法与不良信息举报入口。",
+      "group": "report"
+    },
+    {
+      "id": "talos",
+      "name": "思科 Talos 域名信誉查询",
+      "url": "https://talosintelligence.com/reputation_center",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "查域名的信誉评分、分类与邮件/网页信誉，思科 Talos 情报库口径。",
+      "group": "lookup"
+    },
+    {
+      "id": "sucuri_sitecheck",
+      "name": "Sucuri SiteCheck 网站恶意扫描",
+      "url": "https://sitecheck.sucuri.net/",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "在线扫描网站是否被挂马、黑链或跳转到恶意页面，给出黑名单命中情况。",
+      "group": "lookup"
+    },
+    {
+      "id": "checkphish",
+      "name": "Bolster CheckPhish 实时钓鱼检查",
+      "url": "https://checkphish.bolster.ai/",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "实时 URL / 钓鱼站点检测。站点有 Cloudflare 人机校验，需用浏览器打开；接口抓取会被 403 拦截属正常。",
+      "group": "lookup"
+    },
+    {
+      "id": "filescan",
+      "name": "Filescan.io 恶意文件与 URL 分析",
+      "url": "https://www.filescan.io/",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "上传样本或提交 URL 做多引擎分析，可用于核实下载站分发的文件是否恶意。",
+      "group": "lookup"
+    },
+    {
+      "id": "fortiguard_webfilter",
+      "name": "FortiGuard 网页过滤分类查询",
+      "url": "https://www.fortiguard.com/webfilter",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "查域名在 Fortinet 网页过滤库中的分类与风险等级，适合判断是否被标为恶意/钓鱼分类。",
+      "group": "lookup"
+    },
+    {
+      "id": "isithacked",
+      "name": "IsItHacked 网站是否被黑检查",
+      "url": "https://www.isithacked.com/",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "检查网站是否被植入恶意代码、是否出现在挂马名单中。",
+      "group": "lookup"
+    },
+    {
+      "id": "norton_safeweb",
+      "name": "Norton Safe Web 网站信誉",
+      "url": "https://safeweb.norton.com/",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "诺顿网站信誉评级，可看到安全/可疑/危险的社区与机器判定。",
+      "group": "lookup"
+    },
+    {
+      "id": "desenmascara",
+      "name": "Desenmascara.me 诈骗与仿冒检测",
+      "url": "https://desenmascara.me/",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "检测网站是否存在诈骗、仿冒、虚假商店等特征，给出风险结论。",
+      "group": "lookup"
+    },
+    {
+      "id": "microsoft_report",
+      "name": "微软举报不安全网站",
+      "url": "https://www.microsoft.com/en-us/wdsi/support/report-unsafe-site",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "向 Microsoft SmartScreen 查询/上报不安全站点，用于推动 Edge / Defender 拦截。",
+      "group": "lookup"
+    },
+    {
+      "id": "asacp",
+      "name": "ASACP 儿童保护举报",
+      "url": "https://www.asacp.org/index.html?content=report",
+      "kind": "csam",
+      "scope": "全球",
+      "note": "倡议儿童保护网站协会（ASACP）的举报入口，针对涉及未成年人的不当内容；这一条是举报通道，不是信誉查询。",
+      "group": "lookup"
+    },
+    {
+      "id": "gridinsoft",
+      "name": "Gridinsoft 网站信誉评测",
+      "url": "https://zh.gridinsoft.com/website-reputation-checker",
+      "kind": "lookup",
+      "scope": "全球",
+      "note": "中文界面的网站信誉检查，给出诈骗/恶意概率与检测明细。",
+      "group": "lookup"
+    }
+  ]
+}

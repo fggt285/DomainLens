@@ -1,0 +1,9 @@
+<resources>
+    <!-- 界面完全由 Compose 绘制，这里只提供一个无 ActionBar 的宿主主题 -->
+    <style name="Theme.DomainLens" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FFFBFE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FFFBFE</item>
+        <item name="android:windowBackground">#FFFBFE</item>
+    </style>
+</resources>

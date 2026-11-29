@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "updatedAt": "2026-11-16",
+  "description": "需 API key 的威胁情报厂商。每条模板都带查询目标（domain / ip / both）：厂商的域名接口与 IP 接口常常是两个不同路径，模板分开填写才不会把域名接口当成 IP 接口。微步的 v3 域名 / IP / 子域名三个端点均已实测存在（无有效 Key 时返回 Invalid API Key）；其余厂商的 API 路径以官方文档为准，应用不预设未核实的路径。",
+  "vendors": [
+    {
+      "id": "nsfocus",
+      "name": "绿盟威胁情报中心",
+      "site": "https://ti.nsfocus.com",
+      "note": "需在绿盟情报平台开通 API；域名与 IP 端点按官方文档分别填写。"
+    },
+    {
+      "id": "dbappsecurity",
+      "name": "安恒威胁情报中心",
+      "site": "https://ti.dbappsecurity.com.cn",
+      "note": "需安恒账号开通 API 权限；域名与 IP 端点按官方文档分别填写。"
+    },
+    {
+      "id": "threatbook",
+      "name": "微步威胁情报中心",
+      "site": "https://x.threatbook.com",
+      "docs": "https://docs.threatbook.cn",
+      "defaultEndpoint": "https://api.threatbook.cn/v3/domain/query?apikey={key}&resource={domain}",
+      "templates": [
+        {
+          "id": "threatbook-domain",
+          "label": "域名查询（v3/domain/query）",
+          "endpoint": "https://api.threatbook.cn/v3/domain/query?apikey={key}&resource={domain}",
+          "target": "domain",
+          "auth": "query",
+          "queryParamName": "apikey",
+          "note": "已实测：无有效 Key 时返回 Invalid API Key"
+        },
+        {
+          "id": "threatbook-ip",
+          "label": "IP 查询（v3/ip/query）",
+          "endpoint": "https://api.threatbook.cn/v3/ip/query?apikey={key}&resource={ip}",
+          "target": "ip",
+          "auth": "query",
+          "queryParamName": "apikey",
+          "note": "已实测：无有效 Key 时返回 Invalid API Key"
+        },
+        {
+          "id": "threatbook-subdomains",
+          "label": "子域名（v3/domain/sub_domains）",
+          "endpoint": "https://api.threatbook.cn/v3/domain/sub_domains?apikey={key}&resource={domain}",
+          "target": "domain",
+          "auth": "query",
+          "queryParamName": "apikey",
+          "note": "已实测：无有效 Key 时返回 Invalid API Key"
+        }
+      ],
+      "note": "填入 Key 后即可查询。返回里 tags / tags_classes 含 Fake 等标签时会直接判为恶意。"
+    },
+    {
+      "id": "hillstone",
+      "name": "山石云瞻威胁情报中心",
+      "site": "https://ti.hillstonenet.com.cn",
+      "note": "门户域名是 ti.hillstonenet.com.cn（不是 .com）。需云瞻账号开通 API；端点模板按官方文档填写，支持 {domain}/{ip}。"
+    },
+    {
+      "id": "venustech",
+      "name": "启明星辰威胁情报中心",
+      "site": "https://www.venustech.com.cn",
+      "note": "需启明星辰情报平台开通 API；域名与 IP 端点按官方文档填写。"
+    }
+  ]
+}

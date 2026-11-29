@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-12",
+  "description": "注册商 → 滥用投诉提交表单。只收录可公开访问且已人工核对过的官方入口；未收录的注册商会回退到 fallback（ICANN 通用合规投诉表单），并在界面明确标注“通用入口”。设置页可从远端 URL 覆盖本表，无需发版。",
+  "fallback": {
+    "provider": "ICANN 合规投诉（通用）",
+    "formUrl": "https://www.icann.org/compliance/complaint",
+    "note": "适用于 gTLD 注册商/注册局的合同合规问题；ccTLD 不在 ICANN 合同管辖范围内。"
+  },
+  "rules": [
+    {
+      "provider": "Cloudflare",
+      "formUrl": "https://www.cloudflare.com/abuse/",
+      "nameKeywords": ["cloudflare"]
+    },
+    {
+      "provider": "Namecheap",
+      "formUrl": "https://www.namecheap.com/support/knowledgebase/article.aspx/9196/5/how-do-i-report-abuse/",
+      "nameKeywords": ["namecheap"]
+    },
+    {
+      "provider": "Porkbun",
+      "formUrl": "https://porkbun.com/abuse",
+      "nameKeywords": ["porkbun"]
+    },
+    {
+      "provider": "OVHcloud",
+      "formUrl": "https://www.ovhcloud.com/en/abuse/",
+      "nameKeywords": ["ovh"]
+    }
+  ]
+}

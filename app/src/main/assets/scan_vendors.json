@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-12",
+  "description": "安全检测来源清单。免密钥来源（DNSBL、公开订阅源、OTX）与需密钥的 VirusTotal；持续不可用的来源已移除。",
+  "vendors": [
+    {
+      "id": "spamhaus_dbl",
+      "name": "Spamhaus DBL",
+      "keyless": true,
+      "checks": "域名黑名单：垃圾邮件、钓鱼、恶意站点",
+      "site": "https://www.spamhaus.org/dbl/"
+    },
+    {
+      "id": "surbl",
+      "name": "SURBL",
+      "keyless": true,
+      "checks": "URI/域名信誉黑名单",
+      "site": "https://www.surbl.org/"
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "keyless": false,
+      "checks": "70+ 引擎的域名信誉与恶意判定",
+      "site": "https://www.virustotal.com/",
+      "docs": "https://docs.virustotal.com/reference/domain-info",
+      "keySetting": "virustotal"
+    },
+    {
+      "id": "botvrij",
+      "name": "Botvrij.eu",
+      "keyless": true,
+      "checks": "开源威胁情报域名黑名单（CSV，域名在首列）",
+      "site": "https://www.botvrij.eu/",
+      "feedUrl": "https://www.botvrij.eu/data/blocklist/blocklist_domain.csv"
+    },
+    {
+      "id": "phishing_army",
+      "name": "Phishing Army",
+      "keyless": true,
+      "checks": "钓鱼域名聚合黑名单（聚合多家公开钓鱼情报源）",
+      "site": "https://phishing.army/",
+      "feedUrl": "https://phishing.army/download/phishing_army_blocklist_extended.txt"
+    },
+    {
+      "id": "alienvault_otx",
+      "name": "AlienVault OTX",
+      "keyless": true,
+      "checks": "公开威胁情报脉冲（域名/IP，无需 Key）",
+      "site": "https://otx.alienvault.com"
+    }
+  ]
+}

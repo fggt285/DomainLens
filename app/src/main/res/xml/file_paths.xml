@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分享时暴露的路径：仅 cacheDir/exports 目录 -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path
+        name="exported_results"
+        path="exports/" />
+</paths>
