@@ -1,6 +1,6 @@
 # DomainLens
 
-![version](https://img.shields.io/badge/version-1.8.5-blue)
+![version](https://img.shields.io/badge/version-1.9.0-blue)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 ![platform](https://img.shields.io/badge/platform-Android%208.0%2B-lightgrey)
 ![kotlin](https://img.shields.io/badge/Kotlin-1.9.24-purple)
@@ -24,9 +24,9 @@
 | 注册信息 / Registration | RDAP 优先，43 端口 WHOIS 文本回退，六个数据源可切换 / RDAP first, WHOIS fallback, six switchable data sources |
 | 状态与日期 / Status & dates | 30 项 EPP 状态中文释义、注册与到期日期 / 30 EPP statuses with Chinese glosses, key dates |
 | 滥用投诉 / Abuse contact | 投诉邮箱 + 注册商表单映射，未收录可手动补录 / Abuse email, registrar form mapping, manual overrides |
-| 网络指纹 / Network | NS、A 记录、ASN、托管商推断 / NS, A records, ASN, hosting inference |
+| 网络指纹 / Network | NS、A/AAAA、CNAME、SOA、TXT、SRV、CAA、ASN、托管商推断 / NS, A/AAAA, CNAME, SOA, TXT, SRV, CAA, ASN, hosting inference |
 | 安全扫描 / Security scan | DNSBL、公开黑名单订阅源、VirusTotal、五家威胁情报厂商（需自备 key）、可选 AI 复核 / DNSBL, blocklists, VirusTotal, five intel vendors (bring your own key), optional AI review |
-| 健康体检 / Health check | DNSSEC、MX、SPF、DMARC、HTTP 跳转、TLS 证书 / DNSSEC, MX, SPF, DMARC, HTTP redirects, TLS |
+| 健康体检 / Health check | DNSSEC、MX、SPF 质量、DMARC、MTA-STS/BIMI/TLS-RPT/DKIM、HTTP 跳转、TLS 证书、HSTS/CSP 等响应头与 Cookie 标记 / DNSSEC, MX, SPF quality, DMARC, MTA-STS/BIMI/TLS-RPT/DKIM, redirects, TLS, security headers and cookie flags |
 | 风险与关联 / Risk & links | 0–100 综合风险评分、crt.sh 证书日志、同 NS/邮箱/网段关联 / 0–100 risk score, crt.sh cert log, shared-NS/email/subnet correlation |
 | 批量与导出 / Batch & export | 并发限流、本地缓存、CSV / JSON / Markdown 导出与分享 / Throttled batch, local cache, CSV/JSON/Markdown export |
 | 界面 / UI | 中英双语，Android 12+ 动态取色 / Chinese & English UI, Material You on Android 12+ |
@@ -47,7 +47,7 @@ echo "sdk.dir=/path/to/Android/sdk" > local.properties
 ./gradlew :app:assembleDebug
 #   产物 / output: app/build/outputs/apk/debug/app-debug.apk
 
-# 4. 跑单测 / run unit tests（110 项）
+# 4. 跑单测 / run unit tests（117 项）
 ./gradlew :app:testDebugUnitTest
 
 # 5. 安装 / install
@@ -86,6 +86,13 @@ Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the f
 ## 技术文档 / Technical reference（保留原有章节 / preserved sections）
 
 ## 0. 更新记录
+
+### 1.9.0（versionCode 17）
+
+- **扩展 DNS 记录**：新增 AAAA、CNAME、SOA、TXT、SRV、CAA 查询，详情页独立成卡；每条记录失败只留空，不伪造结果。
+- **网页安全审计**：HSTS、CSP、X-Frame-Options、`nosniff`、Referrer-Policy、Permissions-Policy、COOP/COEP/CORP、CORS、NEL，以及 Cookie 的 Secure / HttpOnly / SameSite 标记。
+- **邮件安全扩展**：SPF 质量分级（-all / ~all / ?all / +all / 多条记录）、MTA-STS、BIMI、TLS-RPT 与常见 DKIM 选择器探测。
+- 单测增至 117 项。
 
 ### 1.8.8（versionCode 16）
 
@@ -546,7 +553,7 @@ ASN：A 记录前 4 个 IP → ipinfo（有 token）/ ip-api（回退）
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 110 项单测（含端点协议清洗、模板按域名/IP 拆分、关键字启发式判定、AI 响应解析、IP 校验、综合风险评分、翻译回退、手动补录表单与 IP 解析）。`ParserTest` 覆盖：URL/punycode 归一化、二线后缀识别、WHOIS 文本字段解析、限流与未注册文本识别；`AbuseContactTest` 覆盖：`OrgAbuseEmail` 等多键邮箱解析、专属表单与通用兜底的分离、无命中返回 null；`DataSourceAndStatusTest` 覆盖：数据源按 TLD 命中与回退、自定义入口占位符、状态翻译（含大小写/空格变体与未收录标记）；`SecurityScanTest` 覆盖：DNSBL 命中/拒绝/未命中、订阅源精确与子域匹配、总体结论优先级；`ExtrasTest` 覆盖：Markdown 报告结构、DNSSEC 判定、分享文本中转；`BlocklistParserTest` 覆盖：纯域名 / hosts / CSV 三种格式解析、注释与非法行过滤、子域后缀匹配与条数上限；`EmailAuthAndDiffTest` 覆盖：SPF all 策略、DMARC p 策略、缺失记录、变更字段与状态翻译。网络链路（RDAP/WHOIS/DNS）属于集成行为，建议在真机上用 `adb logcat` 观察 `HttpLoggingInterceptor` 的 BASIC 日志（仅 debug 构建开启）。
+当前共 117 项单测（含端点协议清洗、模板按域名/IP 拆分、关键字启发式判定、AI 响应解析、IP 校验、综合风险评分、翻译回退、手动补录表单与 IP 解析）。`ParserTest` 覆盖：URL/punycode 归一化、二线后缀识别、WHOIS 文本字段解析、限流与未注册文本识别；`AbuseContactTest` 覆盖：`OrgAbuseEmail` 等多键邮箱解析、专属表单与通用兜底的分离、无命中返回 null；`DataSourceAndStatusTest` 覆盖：数据源按 TLD 命中与回退、自定义入口占位符、状态翻译（含大小写/空格变体与未收录标记）；`SecurityScanTest` 覆盖：DNSBL 命中/拒绝/未命中、订阅源精确与子域匹配、总体结论优先级；`ExtrasTest` 覆盖：Markdown 报告结构、DNSSEC 判定、分享文本中转；`BlocklistParserTest` 覆盖：纯域名 / hosts / CSV 三种格式解析、注释与非法行过滤、子域后缀匹配与条数上限；`EmailAuthAndDiffTest` 覆盖：SPF all 策略、DMARC p 策略、缺失记录、变更字段与状态翻译。网络链路（RDAP/WHOIS/DNS）属于集成行为，建议在真机上用 `adb logcat` 观察 `HttpLoggingInterceptor` 的 BASIC 日志（仅 debug 构建开启）。
 
 ---
 
@@ -569,10 +576,3 @@ ASN：A 记录前 4 个 IP → ipinfo（有 token）/ ip-api（回退）
 | `Could not resolve androidx.compose...` | 未联网或镜像未同步；确认 `settings.gradle.kts` 里 `google()` 在前 |
 | KSP 报版本不匹配 | Kotlin 1.9.24 必须配 KSP `1.9.24-1.0.20`（已在根 `build.gradle.kts` 固定） |
 | 43 端口查询始终失败 | 换 Wi-Fi 或代理；RDAP 通道不受影响，属预期降级 |
-
----
-**商标声明 / Trademark Notice**：
-"DomainLens" 是本开源项目的官方名称。本项目的 Apache 2.0 许可证仅授予代码的使用权，不包含使用本项目名称或图标的商标权利。未经授权，请勿将 "DomainLens" 用于任何衍生软件或商业推广。
-
-**免责与独立声明**：
-本开源项目（DomainLens Android App）为独立开发作品，与互联网上任何其他名为 "DomainLens" 的网站、商业服务（如 domainlenspro.com 等）均无关联。
